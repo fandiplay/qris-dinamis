@@ -37,7 +37,6 @@ function validateQRIS(value: string) {
   const errors: string[] = [];
   if (!value.startsWith("000201")) errors.push("Payload Format Indicator tidak valid.");
   if (value.length < 20) errors.push("QRIS terlalu pendek.");
-  if (!value.endsWith(value.slice(-4))) errors.push("QRIS tidak lengkap.");
   const fields = parseTLV(value);
   if (!fields) errors.push("Struktur TLV QRIS tidak valid.");
   if (fields) {
