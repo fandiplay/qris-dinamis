@@ -30,9 +30,16 @@ function getCorsOrigin(req) {
 }
 
 function rateLimit(req) {
-  const forwarded = req.headers["x-forwarded-for"];
-  const ip = (Array.isArray(forwarded) ? forwarded[0] : forwarded?.split(",")[0]) || req.socket.remoteAddress || "unknown";
+  // Use the socket address rather than a client-supplied X-Forwarded-For header.
+  const ip = req.socket.remoteAddress || "unknown";
   const now = Date.now();
+
+  if (requests.size > 10_000) {
+    for (const [key, value] of requests) {
+      if (now - value.start >= WINDOW_MS) requests.delete(key);
+    }
+  }
+
   const current = requests.get(ip);
   if (!current || now - current.start >= WINDOW_MS) {
     requests.set(ip, { start: now, count: 1 });
