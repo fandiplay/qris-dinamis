@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Dokumentasi REST API QRIS Dinamis: konversi QRIS statis ke dinamis dan decode gambar QR menjadi QRIS string." />
+    <meta name="theme-color" content="#111827" />
+    <title>API Documentation — QRIS Dinamis</title>
+    <style>
+      :root{color-scheme:dark;--bg:#0b1120;--panel:#111c30;--line:#26344c;--text:#e5edf8;--muted:#9aabc2;--accent:#60a5fa;--green:#34d399;--code:#080e19}
+      *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172746 0,var(--bg) 48%);color:var(--text);font:15px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+      a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:980px;margin:auto;padding:32px 20px 80px}
+      header{padding:34px 0 28px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+      h1{font-size:clamp(32px,6vw,48px);line-height:1.1;margin:12px 0}h2{font-size:25px;margin:0 0 14px}h3{font-size:17px;margin:22px 0 8px}
+      p,.muted{color:var(--muted)}.nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;font-size:14px}
+      section{padding:30px 0;border-bottom:1px solid var(--line)}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+      .method{display:inline-block;background:#123b32;color:#6ee7b7;border-radius:7px;padding:3px 9px;font:800 12px ui-monospace,monospace;margin-right:8px}
+      code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#bfdbfe}pre{overflow:auto;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13px;line-height:1.6;color:#dbeafe}
+      .endpoint{font:600 14px ui-monospace,monospace;overflow-wrap:anywhere}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted);font-size:12px}
+      ul{color:var(--muted);padding-left:22px}.callout{border-left:3px solid var(--accent);padding:10px 14px;background:#132039;border-radius:0 8px 8px 0;color:var(--muted)}
+      .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.grid .card{margin:0}
+      footer{padding-top:24px;color:var(--muted);font-size:13px}@media(max-width:600px){.wrap{padding:20px 15px 56px}.card{padding:16px}pre{font-size:12px}}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="eyebrow">Developer documentation</div>
+        <h1>QRIS Dinamis API</h1>
+        <p>Satu API untuk mengubah QRIS statis menjadi QRIS dinamis, atau membaca QRIS string dari gambar QR.</p>
+        <div class="nav">
+          <a href="#quickstart">Quick start</a><a href="#dynamic">Generate API</a><a href="#decode">Decode API</a><a href="#errors">Errors</a><a href="https://github.com/fandiplay/qris-dinamis">GitHub</a><a href="/">Web app</a>
+        </div>
+      </header>
+
+      <section id="quickstart">
+        <h2>Quick start</h2>
+        <p class="muted">Base URL production:</p>
+        <pre>https://qris-dinamis-liard.vercel.app</pre>
+        <div class="grid">
+          <div class="card"><span class="method">POST</span><h3>Generate QRIS</h3><div class="endpoint">/api/qris/dynamic</div><p>QRIS statis + nominal → QRIS dinamis dan gambar QR.</p></div>
+          <div class="card"><span class="method">POST</span><h3>Decode QR Image</h3><div class="endpoint">/api/qris/decode</div><p>Gambar QRIS PNG → QRIS string yang sudah divalidasi.</p></div>
+        </div>
+        <p class="callout">Semua endpoint menerima JSON dan mengembalikan JSON. Untuk browser lintas domain, server mengaktifkan CORS sesuai konfigurasi deployment.</p>
+      </section>
+
+      <section id="dynamic">
+        <h2>1. Generate QRIS Dinamis</h2>
+        <p><span class="method">POST</span><span class="endpoint">/api/qris/dynamic</span></p>
+        <h3>Request body</h3>
+        <pre>{
+  "qris": "STATIC_QRIS_STRING",
+  "amount": 25000,
+  "fee": {
+    "type": "fixed",
+    "value": 1000
+  }
+}</pre>
+        <ul>
+          <li><code>qris</code> — QRIS statis sumber (wajib).</li>
+          <li><code>amount</code> — nominal transaksi dalam Rupiah, bilangan bulat positif (wajib).</li>
+          <li><code>fee</code> — biaya opsional; <code>type</code> adalah <code>fixed</code> atau <code>percentage</code>, dan <code>value</code> angka non-negatif.</li>
+        </ul>
+        <h3>Contoh cURL</h3>
+        <pre>curl -X POST "https://qris-dinamis-liard.vercel.app/api/qris/dynamic" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "qris": "STATIC_QRIS_STRING",
+    "amount": 25000
+  }'</pre>
+        <h3>Contoh JavaScript</h3>
+        <pre>const response = await fetch(
+  "https://qris-dinamis-liard.vercel.app/api/qris/dynamic",
+  {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      qris: "STATIC_QRIS_STRING",
+      amount: 25000
+    })
+  }
+);
+
+const result = await response.json();
+if (!result.success) throw new Error(result.error);
+
+document.querySelector("#qr-image").src =
+  result.data.qrImageDataUrl;</pre>
+        <h3>Response sukses</h3>
+        <pre>{
+  "success": true,
+  "data": {
+    "amount": 25000,
+    "fee": null,
+    "merchant": {
+      "name": "Nama Merchant",
+      "city": "KOTA",
+      "currency": "360"
+    },
+    "qrisString": "000201...",
+    "qrImageDataUrl": "data:image/png;base64,...",
+    "qrImageBase64": "iVBORw0KGgo..."
+  }
+}</pre>
+      </section>
+
+      <section id="decode">
+        <h2>2. Decode QR Image ke QRIS String</h2>
+        <p><span class="method">POST</span><span class="endpoint">/api/qris/decode</span></p>
+        <p>Kirim gambar QRIS sebagai Base64 mentah atau Data URL PNG. Properti JSON yang digunakan adalah <code>image</code>.</p>
+        <h3>Request body</h3>
+        <pre>{
+  "image": "data:image/png;base64,iVBORw0KGgo..."
+}</pre>
+        <p class="muted">Base64 tanpa prefix Data URL juga diterima. Batas file 4 MB dan resolusi maksimum 16 megapiksel. Format yang didukung saat ini: PNG.</p>
+        <h3>Contoh JavaScript dari file input</h3>
+        <pre>async function decodeQRIS(file) {
+  const image = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+
+  const response = await fetch(
+    "https://qris-dinamis-liard.vercel.app/api/qris/decode",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ image })
+    }
+  );
+
+  const result = await response.json();
+  if (!result.success) throw new Error(result.error);
+  return result.data.qrisString;
+}</pre>
+        <h3>Response sukses</h3>
+        <pre>{
+  "success": true,
+  "data": {
+    "qrisString": "000201...",
+    "format": "QRIS",
+    "valid": true,
+    "merchant": {
+      "name": "Nama Merchant",
+      "city": "KOTA",
+      "currency": "360"
+    }
+  }
+}</pre>
+        <p class="callout">Decoder memeriksa struktur TLV, tag QRIS yang diperlukan, dan CRC16. QR Code biasa yang bukan QRIS atau payload dengan CRC tidak cocok akan ditolak.</p>
+      </section>
+
+      <section id="errors">
+        <h2>HTTP status & error</h2>
+        <div class="card">
+          <ul>
+            <li><code>200</code> — request berhasil.</li>
+            <li><code>400</code> — JSON atau input tidak valid.</li>
+            <li><code>401</code> — API key tidak valid atau tidak diberikan, jika API_KEY diaktifkan.</li>
+            <li><code>403</code> — origin tidak diizinkan oleh konfigurasi CORS.</li>
+            <li><code>405</code> — HTTP method tidak didukung.</li>
+            <li><code>413</code> — payload atau gambar melewati batas ukuran.</li>
+            <li><code>415</code> — format gambar tidak didukung.</li>
+            <li><code>422</code> — QR tidak ditemukan atau QRIS gagal divalidasi.</li>
+            <li><code>500</code> — kesalahan internal function.</li>
+          </ul>
+        </div>
+        <h3>Authentication & CORS</h3>
+        <p>Secara default, API key tidak diwajibkan. Jika environment variable <code>API_KEY</code> diaktifkan di Vercel, kirim secret melalui header <code>X-API-Key</code>. Jangan pernah menanamkan secret API key di kode frontend publik.</p>
+        <p><code>CORS_ORIGIN</code> dapat diisi <code>*</code> atau daftar origin yang dipisahkan koma. CORS bukan mekanisme autentikasi.</p>
+      </section>
+
+      <section id="important">
+        <h2>Batasan penting</h2>
+        <ul>
+          <li>API hanya memproses payload QRIS dan membuat gambar QR. API ini bukan payment gateway.</li>
+          <li>API tidak membuat transaksi, menerima callback pembayaran, atau memastikan pembayaran berhasil.</li>
+          <li>Validasi struktur dan CRC tidak membuktikan bahwa merchant atau rekening penerima benar-benar sah.</li>
+          <li>Jangan gunakan hasil decode sebagai bukti pembayaran. Verifikasi transaksi melalui penyedia pembayaran resmi.</li>
+        </ul>
+      </section>
+
+      <footer>QRIS Dinamis API · <a href="https://github.com/fandiplay/qris-dinamis">Source code on GitHub</a></footer>
+    </div>
+  </body>
+</html>
