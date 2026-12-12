@@ -8,7 +8,8 @@
     <a href="#demo">Demo</a> •
     <a href="#getting-started">Getting Started</a> •
     <a href="#cli-usage">CLI</a> •
-    <a href="API.md">REST API</a> •
+    <a href="docs.html">API Documentation</a> •
+    <a href="API.md">REST API (Markdown)</a> •
     <a href="#how-it-works">How It Works</a> •
     <a href="#contributing">Contributing</a>
   </p>
@@ -48,7 +49,8 @@ This tool converts **Static → Dynamic** by injecting a transaction amount (and
 - **Dark / Light Mode** — Follows system preference, toggleable
 - **Responsive Design** — Works on desktop and mobile
 - **CLI Tool** — Command-line interface for quick conversions
-- **REST API** — HTTP endpoints for dynamic QRIS generation, QR image output, CORS, validation, and rate limiting
+- **REST API** — Vercel endpoints for QRIS generation and QR image decoding
+- **Dedicated API Docs** — Interactive-friendly endpoint reference at [docs.html](docs.html) (live: https://qris-dinamis-liard.vercel.app/docs.html)
 
 ## Demo
 
@@ -112,9 +114,12 @@ npm run preview
 
 ## REST API Deployment
 
-The REST API is deployed as Vercel Functions together with the web app. See [API.md](API.md) for deployment steps, endpoints, and environment variables.
+The REST API is deployed as Vercel Functions together with the web app.
 
-For local API development, use the Vercel CLI with `npx vercel dev`. The API endpoints are `/api/health` and `/api/qris/dynamic`.
+- **[Open API Documentation](https://qris-dinamis-liard.vercel.app/docs.html)** — endpoint reference, request/response examples, and integration snippets.
+- [Read API.md](API.md) — Markdown documentation and deployment notes.
+
+For local API development, use the Vercel CLI with `npx vercel dev`. The API endpoints are `/api/health`, `/api/qris/dynamic`, and `/api/qris/decode`.
 
 ## CLI Usage
 
