@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "cli": "tsx src/cli.ts"
+    "cli": "tsx src/cli.ts",
+    "api": "tsx api/server.ts",
+    "start:api": "tsx api/server.ts"
   },
   "keywords": [
     "qris",
