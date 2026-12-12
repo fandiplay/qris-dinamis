@@ -110,16 +110,11 @@ npm run build
 npm run preview
 ```
 
-## Run the REST API
+## REST API Deployment
 
-A standalone HTTP API is included. See [API.md](API.md) for endpoints, request/response examples, CORS configuration, and deployment instructions.
+The REST API is deployed as Vercel Functions together with the web app. See [API.md](API.md) for deployment steps, endpoints, and environment variables.
 
-```bash
-npm install
-npm run api
-```
-
-By default it listens on `http://localhost:3001`.
+For local API development, use the Vercel CLI with `npx vercel dev`. The API endpoints are `/api/health` and `/api/qris/dynamic`.
 
 ## CLI Usage
 
