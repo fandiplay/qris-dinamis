@@ -8,7 +8,7 @@
     <a href="#demo">Demo</a> •
     <a href="#getting-started">Getting Started</a> •
     <a href="#cli-usage">CLI</a> •
-    <a href="#api-reference">API</a> •
+    <a href="API.md">REST API</a> •
     <a href="#how-it-works">How It Works</a> •
     <a href="#contributing">Contributing</a>
   </p>
@@ -48,6 +48,7 @@ This tool converts **Static → Dynamic** by injecting a transaction amount (and
 - **Dark / Light Mode** — Follows system preference, toggleable
 - **Responsive Design** — Works on desktop and mobile
 - **CLI Tool** — Command-line interface for quick conversions
+- **REST API** — HTTP endpoints for dynamic QRIS generation, QR image output, CORS, validation, and rate limiting
 
 ## Demo
 
@@ -108,6 +109,17 @@ Opens at `http://localhost:5173`
 npm run build
 npm run preview
 ```
+
+## Run the REST API
+
+A standalone HTTP API is included. See [API.md](API.md) for endpoints, request/response examples, CORS configuration, and deployment instructions.
+
+```bash
+npm install
+npm run api
+```
+
+By default it listens on `http://localhost:3001`.
 
 ## CLI Usage
 
