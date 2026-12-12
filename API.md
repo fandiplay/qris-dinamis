@@ -51,3 +51,29 @@ CORS bukan autentikasi. Rate limiting in-memory server biasa tidak dipakai karen
 Batas body function: 16 KB.
 
 API ini hanya mengubah payload QRIS statis menjadi dinamis dan menghasilkan gambar QR. API tidak membuat transaksi, menerima notifikasi pembayaran, atau memverifikasi pembayaran.
+
+
+## Decode QR Image to QRIS String
+
+- `POST /api/qris/decode` — decode QR Code dari gambar PNG Base64 atau Data URL.
+
+Request JSON:
+
+    {
+      "image": "data:image/png;base64,iVBORw0KGgo..."
+    }
+
+Field `image` juga dapat berisi Base64 mentah (tanpa prefix Data URL). Batas ukuran gambar 4 MB dan resolusi maksimum 16 megapiksel. Saat ini hanya PNG yang didukung.
+
+Contoh JavaScript:
+
+    const response = await fetch("https://YOUR_PROJECT.vercel.app/api/qris/decode", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ image: pngDataUrl })
+    });
+    const result = await response.json();
+    if (!result.success) throw new Error(result.error);
+    console.log(result.data.qrisString);
+
+API membaca QR Code, lalu memvalidasi struktur TLV dan CRC QRIS. QR Code biasa atau payload yang CRC-nya salah akan ditolak.
